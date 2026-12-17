@@ -1,0 +1,45 @@
+table SalesTrend
+	lineageTag: ad0a8000-aec3-4422-b0ac-6c598f417683
+	sourceLineageTag: [dbo].[SalesTrend]
+
+	column YearMonth
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 6d618261-5c85-43ee-883a-fc4a5bee7add
+		sourceLineageTag: YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalSales
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 923379a7-87e1-4c6d-9d99-55189a1782b0
+		sourceLineageTag: TotalSales
+		summarizeBy: sum
+		sourceColumn: TotalSales
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: bdbb6788-fc7a-43a1-99b5-749ce406a22c
+		sourceLineageTag: OrderCount
+		summarizeBy: sum
+		sourceColumn: OrderCount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesTrend = entity
+		mode: directLake
+		source
+			entityName: SalesTrend
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

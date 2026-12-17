@@ -1,0 +1,66 @@
+table TopCustomers
+	lineageTag: 4e446c4a-e8a9-45ca-b67f-bb81aeee3bf1
+	sourceLineageTag: [dbo].[TopCustomers]
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a4c85fae-5d8e-47c4-8b5c-f42421f83115
+		sourceLineageTag: CustomerKey
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: af443dfe-fce6-4ad2-bb2e-5c8dea7dd42a
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: e89ef969-c6cc-4897-8bf5-9990cca2ec5d
+		sourceLineageTag: EmailAddress
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalPurchases
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 96315405-023e-4b8a-acd7-8f6247b8d8b3
+		sourceLineageTag: TotalPurchases
+		summarizeBy: sum
+		sourceColumn: TotalPurchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 5cbd50ac-6e92-4219-99bd-f338c566058a
+		sourceLineageTag: OrderCount
+		summarizeBy: sum
+		sourceColumn: OrderCount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TopCustomers = entity
+		mode: directLake
+		source
+			entityName: TopCustomers
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
