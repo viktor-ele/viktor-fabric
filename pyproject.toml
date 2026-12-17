@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["spark: needs a local Spark session (Java 17 or 21 installed)"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["*.Warehouse", "*.SemanticModel", "*.Lakehouse"]
+# Names that exist only inside a Fabric notebook session.
+builtins = ["spark", "sc", "notebookutils", "mssparkutils", "display"]
+
+[tool.ruff.lint]
+# Errors that break code (E4/E7/E9), pyflakes (F: undefined or unused names) and import order (I).
+select = ["E4", "E7", "E9", "F", "I"]

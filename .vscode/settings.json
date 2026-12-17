@@ -1,0 +1,26 @@
+{
+  "files.exclude": {
+    "**/.platform": true,
+    "**/*.metadata.json": true,
+    "**/alm.settings.json": true,
+    "**/definition.pbism": true,
+    "**/notebook-settings.json": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true
+  },
+  "search.exclude": {
+    "**/.platform": true,
+    "**/*.metadata.json": true
+  },
+  "files.eol": "\n",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportUndefinedVariable": "none"
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  }
+}

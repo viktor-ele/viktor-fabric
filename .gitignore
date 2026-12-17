@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------
+# viktor-fabric .gitignore
+# Fabric item folders (*.Notebook, *.Lakehouse, ...) are NOT listed
+# here on purpose: every file in them, including .platform and
+# *.metadata.json, must stay in Git.
+# Note: Fabric itself does not read .gitignore. It only affects
+# what you commit from VS Code.
+# ---------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Test and lint output
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Secrets and local settings - never commit these
+.env
+.env.*
+*.pem
+*.pfx
+local.settings.json
+
+# Exported / downloaded Jupyter notebooks (Fabric Export, the Fabric VS Code
+# extension). Fabric stores notebooks in Git as notebook-content.py; an .ipynb
+# here would never become a Fabric item. Already-tracked files are not affected.
+*.ipynb
+.ipynb_checkpoints/
+
+# Local sample data (keep real data in OneLake, not Git)
+data/
+*.csv
+*.parquet
+
+# VS Code: share settings and recommended extensions only
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
