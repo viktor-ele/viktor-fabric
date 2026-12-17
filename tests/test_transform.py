@@ -49,7 +49,7 @@ def test_sales_by_product_keeps_sales_for_unknown_products(sales, products):
 
 def test_sales_by_product_columns(sales, products):
     cols = nb.build_sales_by_product(sales, products).columns
-    assert cols == ["ProductKey", "ProductName", "TotalSales", "TotalQuantity", "OrderCount"]
+    assert cols == ["ProductKey", "ProductName", "TotalSales", "TotalQuantity", "OrderCount", "AverageOrderValue"]
 
 
 def test_sales_trend_groups_by_month(sales):
@@ -66,3 +66,11 @@ def test_top_customers_ranking_and_names(sales, customers):
 
 def test_top_customers_respects_limit(sales, customers):
     assert nb.build_top_customers(sales, customers, limit=1).count() == 1
+
+
+def test_sales_by_product_average_order_value(sales, products):
+    result = nb.build_sales_by_product(sales, products)
+    assert "AverageOrderValue" in result.columns
+    average = {r.ProductKey: r.AverageOrderValue for r in result.collect()}
+    assert average[1] == 375.0  # Bike: (500 + 250) / 2 orders
+    assert average[2] == 60.0  # Helmet: 60 / 1 order

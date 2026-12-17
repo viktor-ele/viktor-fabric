@@ -41,6 +41,7 @@ def build_sales_by_product(sales: DataFrame, products: DataFrame) -> DataFrame:
             F.sum("SalesAmount").alias("TotalSales"),
             F.sum("OrderQuantity").alias("TotalQuantity"),
             F.count("SalesOrderNumber").alias("OrderCount"),
+            F.round(F.sum("SalesAmount") / F.count("SalesOrderNumber"), 2).alias("AverageOrderValue"),
         )
         .orderBy(F.desc("TotalSales"))
     )
