@@ -8,12 +8,13 @@
 # META   },
 # META   "dependencies": {
 # META     "lakehouse": {
-# META       "default_lakehouse": "19edf774-db79-456c-9f5d-996c6169c48d",
+# META       "default_lakehouse": "6169c48d-996c-9f5d-456c-db7919edf774",
 # META       "default_lakehouse_name": "SalesData",
-# META       "default_lakehouse_workspace_id": "4a51abcb-d800-40a1-bd64-d328228d6483",
+# META       "default_lakehouse_workspace_id": "00000000-0000-0000-0000-000000000000",
 # META       "known_lakehouses": [
 # META         {
-# META           "id": "19edf774-db79-456c-9f5d-996c6169c48d"
+# META           "id": "6169c48d-996c-9f5d-456c-db7919edf774",
+# META           "workspace_id": "00000000-0000-0000-0000-000000000000"
 # META         }
 # META       ]
 # META     },
