@@ -52,7 +52,8 @@ sales_by_product = sales.join(products, "ProductKey", "left") \
     .agg(
         F.sum("SalesAmount").alias("TotalSales"),
         F.sum("OrderQuantity").alias("TotalQuantity"),
-        F.count("SalesOrderNumber").alias("OrderCount")
+        F.count("SalesOrderNumber").alias("OrderCount"),
+        F.round(F.sum("SalesAmount") / F.count("SalesOrderNumber"), 2).alias("AverageOrderValue")
     ) \
     .orderBy(F.desc("TotalSales"))
 
@@ -111,7 +112,7 @@ top_customers = sales.join(customers, "CustomerKey", "left") \
 # Save as Gold table
 top_customers.write.mode("overwrite").format("delta").save("Tables/gold_top_customers")
 
-print(f"✓ Created Top 100 Customers")
+print("✓ Created Top 100 Customers")
 top_customers.show(10)
 
 # METADATA ********************
